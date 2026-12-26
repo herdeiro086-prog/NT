@@ -6,11 +6,19 @@
 
 body {
   font-family: sans-serif;
-  background-color: blue;
+  background-color: rgb(180, 207, 100);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Garante que o rodapé fique sempre no fundo da tela */
 }
 
+main {
+  flex: 1;
+}
+
+/* --- CABEÇALHO E NAVEGAÇÃO --- */
 .site-header {
-  position: relative; /* <-- Faltava essa linha para o menu mobile abrir no lugar certo */
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -18,7 +26,6 @@ body {
   background-color: #f8f9fa;
   border-bottom: 1px solid #ddd;
 }
-
 
 .logo img {
   height: 40px;
@@ -39,27 +46,30 @@ body {
   text-decoration: none;
   color: #333;
   font-weight: 500;
-  padding: 0.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
   display: block;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav a:hover {
-  color: black;
+  color: #fff;
   background-color: royalblue;
 }
 
-/* Estilo do Submenu */
+/* Submenu Desktop */
 .nav li ul {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
   background-color: #fff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  min-width: 150px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  min-width: 160px;
   flex-direction: column;
   gap: 0;
   border-radius: 4px;
+  z-index: 1000; /* Evita que o submenu fique atrás do conteúdo */
 }
 
 .nav li:hover > ul {
@@ -69,8 +79,35 @@ body {
 .nav li ul a {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid #f0f0f0;
+  border-radius: 0;
 }
-/* Seção de texto (Propósito) */
+
+.nav li ul li:last-child a {
+  border-bottom: none;
+}
+
+/* Botão Hambúrguer */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #333;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* --- SEÇÃO HERO --- */
 .hero {
   text-align: center;
   padding: 3rem 1rem 1.5rem;
@@ -84,61 +121,58 @@ body {
 
 .hero p {
   font-size: 1.1rem;
-  color: black;
+  color: #111;
 }
 
-/* Container principal do Carrossel */
+/* --- CARROSSEL --- */
 .container-carousel {
+  position: relative;
   max-width: 900px;
   margin: 0 auto 3rem;
-  padding: 1rem;
-  overflow: hidden;
+  padding: 1rem 2.5rem; /* Espaço lateral para as setas não cobrirem os cards */
 }
 
-/* Trilho onde as imagens deslizam */
 .carousel-track {
   display: flex;
   gap: 1.5rem;
   overflow-x: auto;
-  scroll-snap-type: x mandatory; /* Faz o slide "travar" no lugar */
+  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding-bottom: 1rem;
 }
 
-/* Estilização opcional da barra de rolagem */
 .carousel-track::-webkit-scrollbar {
   height: 6px;
 }
 
 .carousel-track::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: rgba(255, 255, 255, 0.5);
   border-radius: 10px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb {
-  background: #ccc;
+  background: #888;
   border-radius: 10px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb:hover {
-  background: #999;
+  background: #555;
 }
 
-/* Cada item/slide do carrossel */
 .carousel-item {
   flex: 0 0 240px;
-  min-height: 200px; /* Altura maior para acomodar imagem + texto */
+  min-height: 220px;
   background-color: #fff;
   border: 1px solid #eee;
   border-radius: 8px;
   display: flex;
-  flex-direction: column; /* Empilha imagem em cima e texto embaixo */
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 1.25rem;
   scroll-snap-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease;
 }
 
@@ -146,18 +180,16 @@ body {
   transform: translateY(-4px);
 }
 
-/* Ajuste das imagens */
 .carousel-item img {
   max-width: 100%;
-  max-height: 120px; /* Limita a altura da foto para sobrar espaço pro texto */
+  max-height: 120px;
   object-fit: contain;
   border-radius: 4px;
 }
 
-/* Quando o card tiver texto logo abaixo da imagem */
 .carousel-item h3 {
   font-size: 1.15rem;
-  color: #b22222; /* Tom vermelho natalino sutil */
+  color: #b22222;
   margin-top: 0.75rem;
   margin-bottom: 0.25rem;
 }
@@ -166,14 +198,44 @@ body {
   font-size: 0.9rem;
   color: #555;
 }
-/* Estilo do Rodapé (Footer) */
-/* Estilo do Rodapé (Mais fino e compacto) */
+
+/* Setas do Carrossel */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(10, 0, 0, 0.65);
+  border: 1px solid #ddd;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s;
+}
+
+.carousel-btn:hover {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.carousel-btn.prev {
+  left: 0.25rem;
+}
+
+.carousel-btn.next {
+  right: 0.25rem;
+}
+
+/* --- RODAPÉ (FOOTER) --- */
 .site-footer {
   background-color: #f8f9fa;
   border-top: 1px solid #ddd;
   color: #333;
-  padding: 1rem 2rem 0.6rem; /* Reduzido de 2.5rem para 1rem */
-  margin-top: auto;
+  padding: 1rem 2rem 0.6rem;
 }
 
 .footer-content {
@@ -184,10 +246,9 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding-bottom: 0.75rem; /* Reduzido de 1.5rem para 0.75rem */
+  padding-bottom: 0.75rem;
 }
 
-/* Deixa a logo e o texto lado a lado para ocupar menos altura */
 .footer-brand {
   display: flex;
   align-items: center;
@@ -195,7 +256,7 @@ body {
 }
 
 .footer-brand img {
-  height: 28px; /* Reduzido de 40px para 28px */
+  height: 28px;
   display: block;
 }
 
@@ -204,7 +265,6 @@ body {
   color: #666;
 }
 
-/* Deixa o título "Redes Sociais" e os ícones na mesma linha */
 .footer-social {
   display: flex;
   align-items: center;
@@ -226,95 +286,33 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;  /* Reduzido de 40px para 32px */
-  height: 32px; /* Reduzido de 40px para 32px */
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: #fff;
   border: 1px solid #ddd;
-  color: #333;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-/* Ajusta o tamanho do ícone SVG dentro da bolinha */
 .social-links a svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .social-links a:hover {
-  background-color: #007bff;
   border-color: #007bff;
-  color: #fff;
   transform: translateY(-2px);
 }
 
 .footer-bottom {
   text-align: center;
-  padding-top: 0.5rem; /* Reduzido de 1rem para 0.5rem */
-  border-top: 1px solid black;
+  padding-top: 0.5rem;
+  border-top: 1px solid #ccc;
   font-size: 0.8rem;
   color: #777;
 }
 
-/* Ajuste para celular */
-@media (max-width: 600px) {
-  .footer-content,
-  .footer-brand,
-  .footer-social {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.5rem;
-  }
-
-  .carousel-item {
-    flex-basis: calc(100vw - 5rem);
-  }
-
-  .carousel-item img {
-    width: 100%;
-    max-height: 220px;
-  }
-
-  .carousel-btn {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-
-/* Ajuste para telas pequenas (celular) */
-@media (max-width: 600px) {
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .footer-brand img {
-    margin: 0 auto 0.5rem;
-  }
-}
-/* --- MENU HAMBÚRGUER (CELULAR) --- */
-/* --- MENU HAMBÚRGUER (CELULAR) --- */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 28px;
-  height: 20px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 3px;
-  width: 100%;
-  background-color: #333;
-  border-radius: 3px;
-  transition: 0.3s;
-}
-
+/* --- RESPONSIVIDADE (TABLET E CELULAR) --- */
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -342,7 +340,6 @@ body {
     gap: 0.5rem;
   }
 
-  /* Submenus abertos e recuados no celular */
   .nav li ul {
     position: static;
     box-shadow: none;
@@ -352,40 +349,30 @@ body {
   }
 }
 
+@media (max-width: 600px) {
+  .container-carousel {
+    padding: 1rem 2rem;
+  }
 
-/* --- SETAS DO CARROSSEL --- */
-.container-carousel {
-  position: relative; /* Necessário para prender as setas nas laterais */
-}
+  .carousel-item {
+    flex: 0 0 calc(100vw - 5rem);
+  }
 
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(10, 0, 0, 0.5);
-  border: 1px solid #ddd;
-  color: white;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 1.1rem;
-  cursor: pointer;
-  z-index: 10;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-  transition: background-color 0.2s, transform 0.2s;
-}
+  .carousel-item img {
+    max-height: 200px;
+  }
 
-.carousel-btn:hover {
-  background-color: #007bff;
-  color: #fff;
-  border-color: #007bff;
-}
+  .carousel-btn {
+    width: 32px;
+    height: 32px;
+  }
 
-.carousel-btn.prev {
-  left: 0.25rem;
-}
-
-.carousel-btn.next {
-  right: 0.25rem;
+  .footer-content,
+  .footer-brand,
+  .footer-social {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
 }
 
