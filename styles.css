@@ -78,13 +78,13 @@ body {
 
 .hero h1 {
   font-size: 2rem;
-  color: #000000ee;
+  color:  #ffff;
   margin-bottom: 0.5rem;
 }
 
 .hero p {
   font-size: 1.1rem;
-  color: black;
+  color: white;
 }
 
 /* Container principal do Carrossel */
